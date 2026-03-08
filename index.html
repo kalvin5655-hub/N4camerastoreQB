@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Online Store</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#f5f5f5;
+}
+
+header{
+background:#111;
+color:white;
+padding:20px;
+text-align:center;
+font-size:24px;
+}
+
+.container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+padding:20px;
+}
+
+.product{
+background:white;
+padding:15px;
+border-radius:10px;
+text-align:center;
+box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+.product img{
+width:100%;
+border-radius:10px;
+}
+
+.price{
+color:#e63946;
+font-size:20px;
+margin:10px 0;
+}
+
+button{
+background:#111;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#333;
+}
+
+.cart{
+position:fixed;
+right:0;
+top:0;
+width:280px;
+height:100%;
+background:white;
+box-shadow:-3px 0 10px rgba(0,0,0,0.2);
+padding:20px;
+overflow:auto;
+}
+
+.cart h2{
+margin-top:0;
+}
+
+.cart-item{
+display:flex;
+justify-content:space-between;
+margin-bottom:10px;
+}
+
+.remove{
+background:red;
+font-size:12px;
+padding:5px;
+}
+
+.checkout{
+background:green;
+width:100%;
+margin-top:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+My Online Store
+</header>
+
+<div class="container">
+
+<div class="product">
+<img src="https://via.placeholder.com/200">
+<h3>T-Shirt</h3>
+<p class="price">RM40</p>
+<button onclick="addToCart('T-Shirt',40)">Add to Cart</button>
+</div>
+
+<div class="product">
+<img src="https://via.placeholder.com/200">
+<h3>Shoes</h3>
+<p class="price">RM120</p>
+<button onclick="addToCart('Shoes',120)">Add to Cart</button>
+</div>
+
+<div class="product">
+<img src="https://via.placeholder.com/200">
+<h3>Cap</h3>
+<p class="price">RM25</p>
+<button onclick="addToCart('Cap',25)">Add to Cart</button>
+</div>
+
+<div class="product">
+<img src="https://via.placeholder.com/200">
+<h3>Bag</h3>
+<p class="price">RM80</p>
+<button onclick="addToCart('Bag',80)">Add to Cart</button>
+</div>
+
+</div>
+
+<div class="cart">
+
+<h2>Shopping Cart</h2>
+
+<div id="cart-items"></div>
+
+<p><b>Total: RM <span id="total">0</span></b></p>
+
+<button class="checkout" onclick="checkout()">Order via WhatsApp</button>
+
+</div>
+
+<script>
+
+let cart=[]
+let total=0
+
+function addToCart(name,price){
+
+cart.push({name,price})
+total+=price
+
+updateCart()
+
+}
+
+function removeItem(index){
+
+total-=cart[index].price
+cart.splice(index,1)
+
+updateCart()
+
+}
+
+function updateCart(){
+
+let cartItems=document.getElementById("cart-items")
+cartItems.innerHTML=""
+
+cart.forEach((item,index)=>{
+
+cartItems.innerHTML+=`
+<div class="cart-item">
+${item.name} RM${item.price}
+<button class="remove" onclick="removeItem(${index})">X</button>
+</div>
+`
+
+})
+
+document.getElementById("total").innerText=total
+
+}
+
+function checkout(){
+
+let message="Order:%0A"
+
+cart.forEach(item=>{
+message+=item.name+" RM"+item.price+"%0A"
+})
+
+message+="Total RM"+total
+
+window.open("https://wa.me/?text="+message)
+
+}
+
+</script>
+
+</body>
+</html>
